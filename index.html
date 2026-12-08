@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OFFICIAL LIVE MEDAL TALLY | Division Athletic Meet 2026 — Agusan del Norte (ADELNAA)</title>
+  <meta name="description" content="Official Live Medal Tally and Event Results for the Division Athletic Meet 2026 — Schools Division of Agusan del Norte (ADELNAA)." />
+
+  <!-- Google Fonts: Teko (Sporty Broadcast Display), Oswald (Numbers/Headers), Plus Jakarta Sans (Clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Teko:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Optional external config.js support for static hosting overrides -->
+  <script>
+    window.APP_CONFIG = window.APP_CONFIG || {};
+  </script>
+
+  <!-- Tailwind Custom Theme Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Teko', 'Oswald', 'sans-serif'],
+            athletic: ['Oswald', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            stadium: {
+              950: '#060913',
+              900: '#0B1020',
+              850: '#11182D',
+              800: '#18223F',
+              700: '#243158',
+            },
+            adn: {
+              blue: '#1D4ED8',
+              crimson: '#EF4444',
+              gold: '#F59E0B',
+              emerald: '#10B981',
+            }
+          },
+          backgroundImage: {
+            'stadium-grid': 'radial-gradient(circle at 50% 0%, rgba(29, 78, 216, 0.25), transparent 65%), linear-gradient(180deg, #060913 0%, #0B1020 100%)',
+            'speed-stripes': 'repeating-linear-gradient(-55deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 8px, transparent 8px, transparent 20px)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Sporty Broadcast Styling & Animations */
+    body {
+      background-color: #060913;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+
+    .skew-badge {
+      transform: skewX(-12deg);
+    }
+    .skew-badge > * {
+      transform: skewX(12deg);
+      display: inline-block;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Metallic Medal Gradients */
+    .medal-gold {
+      background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 50%, #B45309 100%);
+      color: #1C1917;
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
+    }
+    .medal-silver {
+      background: linear-gradient(135deg, #F8FAFC 0%, #CBD5E1 50%, #64748B 100%);
+      color: #0F172A;
+      box-shadow: 0 4px 16px rgba(148, 163, 184, 0.28);
+    }
+    .medal-bronze {
+      background: linear-gradient(135deg, #FDBA74 0%, #D97706 50%, #78350F 100%);
+      color: #FFFBEB;
+      box-shadow: 0 4px 16px rgba(217, 119, 6, 0.28);
+    }
+
+    /* Stadium Glow & Card Borders */
+    .broadcast-card {
+      background: linear-gradient(180deg, rgba(24, 34, 63, 0.85) 0%, rgba(11, 16, 32, 0.95) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      backdrop-filter: blur(12px);
+    }
+
+    .podium-1 {
+      border-top: 4px solid #F59E0B;
+      box-shadow: 0 12px 35px -8px rgba(245, 158, 11, 0.25);
+    }
+    .podium-2 {
+      border-top: 4px solid #CBD5E1;
+      box-shadow: 0 12px 35px -8px rgba(203, 213, 225, 0.16);
+    }
+    .podium-3 {
+      border-top: 4px solid #D97706;
+      box-shadow: 0 12px 35px -8px rgba(217, 119, 6, 0.16);
+    }
+
+    /* Ticker Tape Marquee */
+    @keyframes tickerSlide {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerSlide 32s linear infinite;
+    }
+    .ticker-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Flash highlight when a delegation's score updates */
+    @keyframes rowPulse {
+      0% { background-color: rgba(245, 158, 11, 0.35); }
+      100% { background-color: transparent; }
+    }
+    .row-updated {
+      animation: rowPulse 2.2s ease-out;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060913;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #243158;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3B82F6;
+    }
+  </style>
+</head>
+<body class="bg-stadium-grid min-h-screen font-sans antialiased selection:bg-amber-500 selection:text-slate-950">
+
+  <!-- =====================================================================
+       1. TOP BROADCAST TICKER & LIVE CONNECTION STATUS BAR
+  ====================================================================== -->
+  <div class="sticky top-0 z-40 border-b border-slate-800/90 bg-stadium-950/95 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-11 flex items-center justify-between gap-2 text-xs">
+      <!-- Live Status Indicator -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div id="connection-badge" class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-semibold tracking-wide">
+          <span class="relative flex h-2 w-2">
+            <span id="connection-ping" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span id="connection-dot" class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+          </span>
+          <span id="connection-label">LIVE DEMO SYNC</span>
+        </div>
+        <span id="last-updated-text" class="hidden md:inline text-slate-400 font-medium">
+          Updated: Just now
+        </span>
+      </div>
+
+      <!-- Scrolling Live Flash Ticker -->
+      <div class="hidden lg:flex flex-1 overflow-hidden mx-4 relative items-center border-x border-slate-800/80 px-3">
+        <span class="shrink-0 bg-red-600 text-white font-athletic uppercase tracking-wider text-[11px] font-bold px-2 py-0.5 rounded mr-3">
+          FLASH RESULTS
+        </span>
+        <div class="overflow-hidden whitespace-nowrap w-full">
+          <div id="ticker-content" class="ticker-track text-slate-300 font-medium gap-10">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Controls (Simulate Update / Encoder / Hosting Config) -->
+      <!-- Action Controls (Refresh Sync / Encoder / Hosting Config) -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button onclick="manualSyncNow()" id="btn-sync-now" title="Force immediate sync with agnortedam2026.site / live backend"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-semibold transition cursor-pointer">
+          <svg id="sync-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span class="hidden sm:inline">Sync Live</span>
+        </button>
+
+        <button onclick="openEncoderModal()" title="Official Tabulation Quick Entry"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-600/20 hover:bg-blue-600/35 border border-blue-500/40 text-blue-300 font-semibold transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          <span class="hidden sm:inline">Encode</span>
+        </button>
+
+        <button onclick="openConfigModal()" title="Connect agnortedam2026.site, Google Sheets, or Supabase"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold transition cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span class="hidden md:inline">Source / Sync</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offline Warning Banner (Visible when browser loses internet) -->
+  <div id="offline-banner" class="hidden bg-amber-600 text-slate-950 text-xs sm:text-sm font-bold py-2 px-4 text-center shadow-lg">
+    ⚠️ Offline — showing last cached results; auto-syncs when reconnected.
+  </div>
+
+  <!-- =====================================================================
+       2. SPORTY HERO BROADCAST HEADER
+  ====================================================================== -->
+  <header class="relative overflow-hidden border-b border-slate-800/80 bg-speed-stripes">
+    <!-- Decorative Diagonal Athletic Speed Bars -->
+    <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 -left-24 w-96 h-96 bg-red-600/15 rounded-full blur-3xl"></div>
+    <div class="pointer-events-none absolute top-0 right-12 w-3 h-full bg-gradient-to-b from-amber-500/40 via-red-500/30 to-transparent skew-x-[-18deg] hidden lg:block"></div>
+    <div class="pointer-events-none absolute top-0 right-20 w-1.5 h-full bg-blue-500/40 skew-x-[-18deg] hidden lg:block"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-7 pb-8 relative z-10">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <!-- Left: Emblem & Championship Title -->
+        <div class="flex items-start sm:items-center gap-4 sm:gap-5">
+          <!-- Custom SVG Athletic Crest / Torch Emblem -->
+          <div class="shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-700 to-slate-900 p-0.5 shadow-xl shadow-blue-950/60 border border-blue-400/30">
+            <div class="w-full h-full rounded-[14px] bg-stadium-950/90 flex flex-col items-center justify-center relative overflow-hidden">
+              <svg class="w-9 h-9 sm:w-11 sm:h-11 text-amber-400" viewBox="0 0 64 64" fill="none">
+                <!-- Torch Flame -->
+                <path d="M32 6C32 6 42 15 42 23C42 28.5 37.5 33 32 33C26.5 33 22 28.5 22 23C22 19.5 24 16.5 26 14.5C25.5 18 28 20 30 20C29 15 32 6 32 6Z" fill="url(#flameGrad)"/>
+                <!-- Torch Handle -->
+                <path d="M24 36H40L36 56H28L24 36Z" fill="#1D4ED8" stroke="#60A5FA" stroke-width="2"/>
+                <rect x="22" y="34" width="20" height="4" rx="2" fill="#F59E0B"/>
+                <!-- Speed Ring -->
+                <ellipse cx="32" cy="46" rx="22" ry="7" stroke="#EF4444" stroke-width="2" stroke-dasharray="6 4"/>
+                <defs>
+                  <linearGradient id="flameGrad" x1="32" y1="6" x2="32" y2="33" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FEF08A"/>
+                    <stop offset="0.5" stop-color="#F59E0B"/>
+                    <stop offset="1" stop-color="#EF4444"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <span class="text-[9px] font-athletic font-bold tracking-widest text-blue-300 uppercase mt-0.5">ADELNAA</span>
+            </div>
+          </div>
+
+          <div>
+            <!-- Slanted Broadcast Tag -->
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span class="skew-badge bg-gradient-to-r from-red-600 to-amber-500 text-white font-athletic font-bold text-xs sm:text-sm tracking-wider uppercase px-3 py-0.5 rounded shadow">
+                <span>OFFICIAL LIVE MEDAL TALLY</span>
+              </span>
+              <span class="text-xs font-bold uppercase tracking-widest text-blue-300 bg-blue-950/80 border border-blue-500/30 px-2.5 py-0.5 rounded-full">
+                DepEd Caraga • ADELNAA 2026
+              </span>
+              <a href="https://www.agnortedam2026.site/" target="_blank" rel="noopener noreferrer"
+                class="text-xs font-mono font-semibold text-amber-300 hover:text-amber-200 bg-amber-500/10 border border-amber-500/30 px-2.5 py-0.5 rounded-full transition">
+                agnortedam2026.site ↗
+              </a>
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight leading-[0.95] text-white">
+              DIVISION ATHLETIC MEET <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-orange-500">2026</span>
+            </h1>
+            <p class="text-slate-300 text-sm sm:text-base font-medium mt-1">
+              Schools Division of Agusan del Norte <span class="text-slate-500 mx-1.5">•</span> Host: <span class="text-amber-300 font-semibold">Municipality of Buenavista</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Live Championship Telemetry Stats -->
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-3 lg:w-auto shrink-0">
+          <div class="broadcast-card rounded-xl px-3.5 py-2.5 text-center border-b-2 border-b-emerald-500">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Final Events</div>
+            <div id="stat-final-events" class="font-display text-3xl sm:text-4xl font-bold text-emerald-400 tabular-nums leading-none mt-1">0</div>
+            <div id="stat-total-events" class="text-[10px] text-slate-400 mt-0.5">of 0 Scheduled</div>
+          </div>
+
+          <div class="broadcast-card rounded-xl px-3.5 py-2.5 text-center border-b-2 border-b-amber-500">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Medals Awarded</div>
+            <div id="stat-total-medals" class="font-display text-3xl sm:text-4xl font-bold text-amber-400 tabular-nums leading-none mt-1">0</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Official Count</div>
+          </div>
+
+          <div class="broadcast-card rounded-xl px-3.5 py-2.5 text-center border-b-2 border-b-blue-500">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Delegations</div>
+            <div id="stat-delegations" class="font-display text-3xl sm:text-4xl font-bold text-blue-400 tabular-nums leading-none mt-1">10</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Municipalities</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           3. TOP 3 PODIUM SPOTLIGHT CARDS (DYNAMICALLY UPDATED)
+      ================================================================== -->
+      <div class="mt-7">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-5 bg-amber-500 rounded-sm inline-block"></span>
+            <h2 class="font-athletic text-lg sm:text-xl font-bold uppercase tracking-wider text-white">
+              Championship Podium Leaders
+            </h2>
+            <span id="podium-scope-label" class="text-xs font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded">
+              OVERALL • ALL
+            </span>
+          </div>
+          <span class="text-xs text-slate-400 hidden sm:inline">Click any podium card for full medal breakdown</span>
+        </div>
+
+        <div id="podium-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Rendered dynamically via JS -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       4. MAIN SCOREBOARD CONTROL BAR & CONTENT CONTAINER
+  ====================================================================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Primary View Switcher + Filter Controls -->
+    <div class="broadcast-card rounded-2xl p-4 sm:p-5 mb-6 shadow-2xl">
+      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+
+        <!-- View Mode Tabs: MEDAL TALLY vs BY EVENT -->
+        <div class="flex items-center gap-2 bg-stadium-950/90 p-1.5 rounded-xl border border-slate-800 self-start">
+          <button id="tab-tally" onclick="setViewMode('tally')"
+            class="flex items-center gap-2 px-4 py-2 rounded-lg font-athletic text-base sm:text-lg font-bold uppercase tracking-wider transition cursor-pointer bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-950">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z" />
+            </svg>
+            Medal Tally
+          </button>
+
+          <button id="tab-events" onclick="setViewMode('events')"
+            class="flex items-center gap-2 px-4 py-2 rounded-lg font-athletic text-base sm:text-lg font-bold uppercase tracking-wider transition cursor-pointer text-slate-400 hover:text-white">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+            </svg>
+            By Event
+            <span id="event-count-pill" class="text-xs font-sans font-bold bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full">0</span>
+          </button>
+        </div>
+
+        <!-- Division & Gender Filter Pills -->
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Division Pills -->
+          <div class="flex items-center bg-stadium-950/90 p-1 rounded-xl border border-slate-800" role="group" aria-label="Division Filter">
+            <button onclick="setDivisionFilter('OVERALL')" data-div="OVERALL"
+              class="div-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold uppercase tracking-wide transition cursor-pointer bg-amber-500 text-slate-950">
+              Overall
+            </button>
+            <button onclick="setDivisionFilter('ELEMENTARY')" data-div="ELEMENTARY"
+              class="div-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold uppercase tracking-wide transition cursor-pointer text-slate-400 hover:text-white">
+              Elementary
+            </button>
+            <button onclick="setDivisionFilter('SECONDARY')" data-div="SECONDARY"
+              class="div-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold uppercase tracking-wide transition cursor-pointer text-slate-400 hover:text-white">
+              Secondary
+            </button>
+          </div>
+
+          <!-- Gender Pills -->
+          <div class="flex items-center bg-stadium-950/90 p-1 rounded-xl border border-slate-800" role="group" aria-label="Gender Filter">
+            <button onclick="setGenderFilter('ALL')" data-gen="ALL"
+              class="gen-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold uppercase tracking-wide transition cursor-pointer bg-blue-600 text-white">
+              All
+            </button>
+            <button onclick="setGenderFilter('BOYS')" data-gen="BOYS"
+              class="gen-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold uppercase tracking-wide transition cursor-pointer text-slate-400 hover:text-white">
+              Boys
+            </button>
+            <button onclick="setGenderFilter('GIRLS')" data-gen="GIRLS"
+              class="gen-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold uppercase tracking-wide transition cursor-pointer text-slate-400 hover:text-white">
+              Girls
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Secondary Search, Sort & Official Rule Strip -->
+      <div class="mt-4 pt-4 border-t border-slate-800/80 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <!-- Search Input -->
+        <div class="relative flex-1 max-w-md">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input id="search-input" type="text" oninput="handleSearch(this.value)"
+            placeholder="Search municipality, delegation, or sport event..."
+            class="w-full pl-10 pr-9 py-2 rounded-xl bg-stadium-950 border border-slate-700/80 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-500 transition" />
+          <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs font-bold cursor-pointer">
+            ✕
+          </button>
+        </div>
+
+        <!-- Ranking Mode & Official Note -->
+        <div class="flex flex-wrap items-center justify-between md:justify-end gap-3">
+          <div id="sort-control-wrapper" class="flex items-center gap-2 text-xs">
+            <span class="text-slate-400 font-semibold">Rank By:</span>
+            <select id="sort-mode" onchange="setSortMode(this.value)"
+              class="bg-stadium-950 border border-slate-700 text-slate-200 font-semibold rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-amber-500 cursor-pointer">
+              <option value="olympic">Olympic Standard (Gold → Silver → Bronze)</option>
+              <option value="total">Total Medals Count</option>
+            </select>
+          </div>
+
+          <div class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-300 bg-emerald-950/60 border border-emerald-500/30 px-3 py-1.5 rounded-lg">
+            <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Only events marked <strong class="text-emerald-200">FINAL</strong> count in official tally.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         5A. VIEW 1: OFFICIAL MEDAL TALLY LEADERBOARD
+    ==================================================================== -->
+    <section id="view-tally" class="broadcast-card rounded-2xl overflow-hidden shadow-2xl">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-stadium-950/90 border-b border-slate-800 text-[11px] sm:text-xs font-athletic uppercase tracking-wider text-slate-400">
+              <th class="py-3.5 pl-4 sm:pl-6 pr-2 w-16 sm:w-20 text-center">Rank</th>
+              <th class="py-3.5 px-3">Delegation / Municipality</th>
+              <th class="py-3.5 px-2 sm:px-4 text-center w-20 sm:w-28">
+                <span class="inline-flex items-center justify-center gap-1.5 text-amber-400 font-bold">
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> Gold
+                </span>
+              </th>
+              <th class="py-3.5 px-2 sm:px-4 text-center w-20 sm:w-28">
+                <span class="inline-flex items-center justify-center gap-1.5 text-slate-300 font-bold">
+                  <span class="w-2.5 h-2.5 rounded-full bg-slate-300 inline-block"></span> Silver
+                </span>
+              </th>
+              <th class="py-3.5 px-2 sm:px-4 text-center w-20 sm:w-28">
+                <span class="inline-flex items-center justify-center gap-1.5 text-amber-600 font-bold">
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-600 inline-block"></span> Bronze
+                </span>
+              </th>
+              <th class="py-3.5 px-3 sm:px-5 text-center w-24 sm:w-32 text-white font-bold">Total</th>
+              <th class="py-3.5 pl-3 pr-6 hidden lg:table-cell w-56">Medal Distribution</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-body" class="divide-y divide-slate-800/70 text-sm">
+            <!-- Dynamically populated via JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5B. VIEW 2: BY EVENT RESULTS BREAKDOWN
+    ==================================================================== -->
+    <section id="view-events" class="hidden space-y-4">
+      <!-- Status sub-filter for Events -->
+      <div class="flex flex-wrap items-center justify-between gap-3 px-1">
+        <div class="flex items-center gap-2">
+          <button onclick="setEventStatusFilter('ALL')" data-estatus="ALL"
+            class="estatus-pill px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-slate-700 text-white cursor-pointer">
+            All Events
+          </button>
+          <button onclick="setEventStatusFilter('FINAL')" data-estatus="FINAL"
+            class="estatus-pill px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-slate-900 text-slate-400 hover:text-white border border-slate-800 cursor-pointer">
+            Final Official Only
+          </button>
+          <button onclick="setEventStatusFilter('PROVISIONAL')" data-estatus="PROVISIONAL"
+            class="estatus-pill px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-slate-900 text-slate-400 hover:text-white border border-slate-800 cursor-pointer">
+            Provisional / Ongoing
+          </button>
+        </div>
+        <div id="events-showing-text" class="text-xs text-slate-400 font-medium">
+          Showing 0 events
+        </div>
+      </div>
+
+      <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Event cards populated via JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       6. FOOTER & DEPLOYMENT-READY ARCHITECTURE INFO
+  ====================================================================== -->
+  <footer class="border-t border-slate-800/80 bg-stadium-950/90 mt-12 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="font-athletic text-base font-bold tracking-wider text-white uppercase">
+          DIVISION ATHLETIC MEET 2026
+        </span>
+        <span class="text-slate-600">|</span>
+        <span>Schools Division of Agusan del Norte (ADELNAA) • Host: Buenavista</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="https://www.agnortedam2026.site/" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-white transition">
+          Official Mirror: agnortedam2026.site
+        </a>
+        <button onclick="openConfigModal()" class="text-amber-400 hover:text-amber-300 font-semibold underline underline-offset-4 cursor-pointer">
+          Live Sync &amp; Hosting Config
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       7. MODAL 1: DELEGATION MEDAL BREAKDOWN DRAWER/MODAL
+  ====================================================================== -->
+  <div id="delegation-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="broadcast-card w-full max-w-2xl rounded-2xl border border-slate-700 shadow-2xl overflow-hidden animate-fadeIn">
+      <!-- Modal Header -->
+      <div class="bg-gradient-to-r from-blue-900/90 via-stadium-900 to-stadium-950 p-5 border-b border-slate-700/80 flex items-center justify-between">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="modal-del-rank" class="px-2.5 py-0.5 rounded bg-amber-500 text-slate-950 font-athletic font-bold text-sm uppercase">
+              RANK #1
+            </span>
+            <span id="modal-del-code" class="text-xs font-mono font-bold text-blue-300 bg-blue-950 px-2 py-0.5 rounded border border-blue-500/30">
+              UNIT
+            </span>
+          </div>
+          <h3 id="modal-del-name" class="font-display text-3xl sm:text-4xl font-bold uppercase text-white mt-1">
+            Delegation Name
+          </h3>
+        </div>
+        <button onclick="closeDelegationModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center font-bold cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <!-- Summary Counters -->
+      <div class="grid grid-cols-4 gap-2 p-4 bg-stadium-950/80 border-b border-slate-800 text-center">
+        <div class="p-2 rounded-xl bg-amber-500/10 border border-amber-500/30">
+          <div class="text-[11px] font-bold text-amber-400 uppercase">Gold</div>
+          <div id="modal-del-gold" class="font-display text-3xl font-bold text-amber-300 tabular-nums">0</div>
+        </div>
+        <div class="p-2 rounded-xl bg-slate-400/10 border border-slate-400/30">
+          <div class="text-[11px] font-bold text-slate-300 uppercase">Silver</div>
+          <div id="modal-del-silver" class="font-display text-3xl font-bold text-slate-200 tabular-nums">0</div>
+        </div>
+        <div class="p-2 rounded-xl bg-orange-600/10 border border-orange-500/30">
+          <div class="text-[11px] font-bold text-orange-400 uppercase">Bronze</div>
+          <div id="modal-del-bronze" class="font-display text-3xl font-bold text-orange-300 tabular-nums">0</div>
+        </div>
+        <div class="p-2 rounded-xl bg-blue-600/15 border border-blue-500/30">
+          <div class="text-[11px] font-bold text-blue-300 uppercase">Total</div>
+          <div id="modal-del-total" class="font-display text-3xl font-bold text-white tabular-nums">0</div>
+        </div>
+      </div>
+
+      <!-- List of Won Events -->
+      <div class="p-5 max-h-[55vh] overflow-y-auto space-y-2.5" id="modal-del-events">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       8. MODAL 2: OFFICIAL ENCODER QUICK ENTRY (LIVE SCOREBOARD UPDATE)
+  ====================================================================== -->
+  <div id="encoder-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="broadcast-card w-full max-w-lg rounded-2xl border border-slate-700 shadow-2xl overflow-hidden">
+      <div class="bg-stadium-950 p-5 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Official Tabulation Desk</span>
+          <h3 class="font-display text-3xl font-bold uppercase text-white">Post Official Event Result</h3>
+        </div>
+        <button onclick="closeEncoderModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <form onsubmit="submitNewEventResult(event)" class="p-5 space-y-4 text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Sport / Discipline</label>
+            <input id="enc-sport" required type="text" placeholder="e.g., Athletics - 200m Dash"
+              class="w-full px-3 py-2 rounded-xl bg-stadium-950 border border-slate-700 text-white focus:border-amber-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Result Status</label>
+            <select id="enc-status" class="w-full px-3 py-2 rounded-xl bg-stadium-950 border border-slate-700 text-white focus:border-amber-500 focus:outline-none">
+              <option value="FINAL">FINAL (Counts in Official Tally)</option>
+              <option value="PROVISIONAL">PROVISIONAL (Pending Verification)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Division Level</label>
+            <select id="enc-division" class="w-full px-3 py-2 rounded-xl bg-stadium-950 border border-slate-700 text-white focus:border-amber-500 focus:outline-none">
+              <option value="ELEMENTARY">Elementary</option>
+              <option value="SECONDARY">Secondary</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Gender Category</label>
+            <select id="enc-gender" class="w-full px-3 py-2 rounded-xl bg-stadium-950 border border-slate-700 text-white focus:border-amber-500 focus:outline-none">
+              <option value="BOYS">Boys</option>
+              <option value="GIRLS">Girls</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="space-y-2.5 pt-1">
+          <div>
+            <label class="block text-xs font-bold uppercase text-amber-400 mb-1">🥇 Gold Medalist Delegation</label>
+            <select id="enc-gold" class="enc-del-select w-full px-3 py-2 rounded-xl bg-stadium-950 border border-amber-500/40 text-white focus:outline-none"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-300 mb-1">🥈 Silver Medalist Delegation</label>
+            <select id="enc-silver" class="enc-del-select w-full px-3 py-2 rounded-xl bg-stadium-950 border border-slate-600 text-white focus:outline-none"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-orange-400 mb-1">🥉 Bronze Medalist Delegation</label>
+            <select id="enc-bronze" class="enc-del-select w-full px-3 py-2 rounded-xl bg-stadium-950 border border-orange-500/40 text-white focus:outline-none"></select>
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeEncoderModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-bold uppercase tracking-wide shadow-lg cursor-pointer">
+            Publish Result Live
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       9. MODAL 3: WEBHOSTING & REAL-TIME SYNC CONFIGURATION (AGNORTEDAM2026)
+  ====================================================================== -->
+  <div id="config-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="broadcast-card w-full max-w-2xl rounded-2xl border border-slate-700 shadow-2xl overflow-hidden">
+      <div class="bg-stadium-950 p-5 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">agnortedam2026.site &amp; Universal Static Hosting Ready</span>
+          <h3 class="font-display text-3xl font-bold uppercase text-white">Live Sync &amp; Data Source Setup</h3>
+        </div>
+        <button onclick="closeConfigModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4 text-sm max-h-[78vh] overflow-y-auto">
+        <div class="p-3.5 rounded-xl bg-blue-950/50 border border-blue-500/30 text-slate-300 text-xs leading-relaxed">
+          <strong class="text-blue-300 block mb-1">Connect Directly to agnortedam2026.site or Your Live Database:</strong>
+          Configure automatic polling from <code class="text-amber-300">https://www.agnortedam2026.site/</code> (via direct fetch/CORS proxy), a <strong>Google Apps Script / Google Sheets JSON</strong> feed, or <strong>Supabase</strong>. Once deployed on the same domain or configured below, all devices stay synced automatically.
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Live Sync Source Mode</label>
+            <select id="cfg-mode" onchange="onSyncModeChange()" class="w-full px-3 py-2 rounded-xl bg-stadium-950 border border-slate-700 text-white focus:border-amber-500 focus:outline-none">
+              <option value="agnortedam_mirror">Live Mirror: agnortedam2026.site (Auto-Scrape / JSON)</option>
+              <option value="apps_script">Google Apps Script / Sheets JSON Endpoint</option>
+              <option value="supabase">Supabase Live REST Table</option>
+              <option value="local_standings">Local / Manual Tabulation Mode</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Auto-Refresh Interval (Seconds)</label>
+            <input id="cfg-interval" type="number" min="5" max="120" value="15"
+              class="w-full px-3 py-2 rounded-xl bg-stadium-950 border border-slate-700 text-white focus:border-amber-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Endpoint / Site URL</label>
+          <input id="cfg-url" type="url" placeholder="https://www.agnortedam2026.site/"
+            class="w-full px-3 py-2 rounded-xl bg-stadium-950 border border-slate-700 text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-400 mb-1">CORS Proxy Prefix (Optional for cross-domain)</label>
+            <input id="cfg-proxy" type="text" placeholder="https://api.allorigins.win/raw?url="
+              class="w-full px-3 py-2 rounded-xl bg-stadium-950 border border-slate-700 text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Supabase Anon Key (Only for Supabase mode)</label>
+            <input id="cfg-key" type="password" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+              class="w-full px-3 py-2 rounded-xl bg-stadium-950 border border-slate-700 text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <!-- 1-Click Import from agnortedam2026.site HTML / JSON / CSV -->
+        <div class="pt-3 border-t border-slate-800 space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold uppercase text-amber-400">
+              Instant Import from agnortedam2026.site (Paste HTML, JSON, or CSV)
+            </label>
+            <span class="text-[11px] text-slate-400">Bypasses browser CORS</span>
+          </div>
+          <textarea id="import-raw-box" rows="3"
+            placeholder="Paste copied table rows, HTML source from view-source:https://www.agnortedam2026.site/, or JSON payload here..."
+            class="w-full p-2.5 rounded-xl bg-stadium-950 border border-slate-700 text-xs text-slate-200 placeholder-slate-500 focus:border-amber-500 focus:outline-none font-mono"></textarea>
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" onclick="importRawSourceData()"
+              class="px-3.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-bold uppercase cursor-pointer">
+              Parse &amp; Load Imported Data
+            </button>
+            <button type="button" onclick="simulateLiveUpdate()"
+              class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold cursor-pointer">
+              Test Live Scoreboard Update
+            </button>
+          </div>
+        </div>
+
+        <div class="pt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800">
+          <button type="button" onclick="resetOfficialBaseline()" class="px-3.5 py-2 rounded-xl bg-red-950/60 hover:bg-red-900/60 border border-red-500/30 text-red-300 text-xs font-bold uppercase cursor-pointer">
+            Reset Baseline Data
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeConfigModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold cursor-pointer">
+              Close
+            </button>
+            <button type="button" onclick="saveBackendConfig()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold uppercase tracking-wide cursor-pointer">
+              Save &amp; Sync Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       10. TOAST NOTIFICATION CONTAINER (LIVE RESULT ALERTS)
+  ====================================================================== -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- =====================================================================
+       11. APPLICATION ENGINE & REAL-TIME SYNC LOGIC
+  ====================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * DEPLOYMENT CONFIGURATION (AGNORTEDAM2026.SITE & UNIVERSAL WEBHOSTING)
+     * =========================================================================
+     * 1. When uploaded directly to agnortedam2026.site (or via CORS proxy / API),
+     *    this app automatically syncs live standings and event results.
+     * 2. You can also connect a Google Apps Script Web App URL or Supabase table.
+     */
+    const DEFAULT_BACKEND_CONFIG = {
+      mode: window.APP_CONFIG.mode || 'agnortedam_mirror', // 'agnortedam_mirror' | 'apps_script' | 'supabase' | 'local_standings'
+      url: window.APP_CONFIG.url || 'https://www.agnortedam2026.site/',
+      corsProxy: window.APP_CONFIG.corsProxy || 'https://api.allorigins.win/raw?url=',
+      anonKey: window.APP_CONFIG.supabaseAnonKey || '',
+      eventsTable: window.APP_CONFIG.eventsTable || 'events',
+      pollIntervalSec: 15
+    };
+
+    // Exact 10 Municipalities of Agusan del Norte (DepEd SDO Agusan del Norte / ADELNAA)
+    // Hosted in Buenavista for Division Athletic Meet 2026
+    const DELEGATIONS = [
+      { id: 'BUE', name: 'Buenavista', district: '2026 Host Municipality • District I-II', aliases: ['buenavista'] },
+      { id: 'NAS', name: 'Nasipit', district: 'DepEd Agusan del Norte • Port District', aliases: ['nasipit'] },
+      { id: 'CAR', name: 'Carmen', district: 'DepEd Agusan del Norte • West District', aliases: ['carmen'] },
+      { id: 'TUB', name: 'Tubay', district: 'DepEd Agusan del Norte • North District', aliases: ['tubay'] },
+      { id: 'JAB', name: 'Jabonga', district: 'DepEd Agusan del Norte • Lake District', aliases: ['jabonga'] },
+      { id: 'KIT', name: 'Kitcharao', district: 'DepEd Agusan del Norte • North District', aliases: ['kitcharao'] },
+      { id: 'SAN', name: 'Santiago', district: 'DepEd Agusan del Norte • Central District', aliases: ['santiago'] },
+      { id: 'RTR', name: 'Remedios T. Romualdez', district: 'DepEd Agusan del Norte • RTR District', aliases: ['remedios t. romualdez', 'rtr', 'romualdez'] },
+      { id: 'MAG', name: 'Magallanes', district: 'DepEd Agusan del Norte • Delta District', aliases: ['magallanes'] },
+      { id: 'LAS', name: 'Las Nieves', district: 'DepEd Agusan del Norte • River District', aliases: ['las nieves', 'lasnieves'] }
+    ];
+
+    // Official ADELNAA 2026 Baseline Events (Synced/Replaced automatically when remote feed responds)
+    const INITIAL_EVENTS = [
+      { id: 'EVT-101', sport: 'Athletics - 100m Dash', division: 'SECONDARY', gender: 'BOYS', status: 'FINAL', gold: 'BUE', silver: 'NAS', bronze: 'TUB', updatedAt: 'Official' },
+      { id: 'EVT-102', sport: 'Athletics - 100m Dash', division: 'SECONDARY', gender: 'GIRLS', status: 'FINAL', gold: 'NAS', silver: 'BUE', bronze: 'CAR', updatedAt: 'Official' },
+      { id: 'EVT-103', sport: 'Swimming - 50m Freestyle', division: 'ELEMENTARY', gender: 'BOYS', status: 'FINAL', gold: 'NAS', silver: 'MAG', bronze: 'BUE', updatedAt: 'Official' },
+      { id: 'EVT-104', sport: 'Swimming - 50m Freestyle', division: 'ELEMENTARY', gender: 'GIRLS', status: 'FINAL', gold: 'BUE', silver: 'NAS', bronze: 'JAB', updatedAt: 'Official' },
+      { id: 'EVT-105', sport: 'Basketball 5x5', division: 'SECONDARY', gender: 'BOYS', status: 'FINAL', gold: 'BUE', silver: 'CAR', bronze: 'NAS', updatedAt: 'Official' },
+      { id: 'EVT-106', sport: 'Volleyball', division: 'SECONDARY', gender: 'GIRLS', status: 'FINAL', gold: 'TUB', silver: 'BUE', bronze: 'KIT', updatedAt: 'Official' },
+      { id: 'EVT-107', sport: 'Volleyball', division: 'ELEMENTARY', gender: 'GIRLS', status: 'FINAL', gold: 'CAR', silver: 'TUB', bronze: 'RTR', updatedAt: 'Official' },
+      { id: 'EVT-108', sport: 'Badminton - Singles', division: 'SECONDARY', gender: 'GIRLS', status: 'FINAL', gold: 'JAB', silver: 'NAS', bronze: 'BUE', updatedAt: 'Official' },
+      { id: 'EVT-109', sport: 'Badminton - Singles', division: 'ELEMENTARY', gender: 'BOYS', status: 'FINAL', gold: 'KIT', silver: 'SAN', bronze: 'LAS', updatedAt: 'Official' },
+      { id: 'EVT-110', sport: 'Taekwondo - Kyorugi Finweight', division: 'SECONDARY', gender: 'BOYS', status: 'FINAL', gold: 'NAS', silver: 'BUE', bronze: 'MAG', updatedAt: 'Official' },
+      { id: 'EVT-111', sport: 'Arnis - Anyo Individual', division: 'ELEMENTARY', gender: 'GIRLS', status: 'FINAL', gold: 'LAS', silver: 'RTR', bronze: 'SAN', updatedAt: 'Official' },
+      { id: 'EVT-112', sport: 'Chess - Standard Individual', division: 'SECONDARY', gender: 'BOYS', status: 'FINAL', gold: 'RTR', silver: 'BUE', bronze: 'NAS', updatedAt: 'Official' },
+      { id: 'EVT-113', sport: 'Sepak Takraw Regu', division: 'SECONDARY', gender: 'BOYS', status: 'FINAL', gold: 'MAG', silver: 'JAB', bronze: 'TUB', updatedAt: 'Official' },
+      { id: 'EVT-114', sport: 'Table Tennis - Singles', division: 'ELEMENTARY', gender: 'BOYS', status: 'FINAL', gold: 'SAN', silver: 'KIT', bronze: 'CAR', updatedAt: 'Official' },
+      { id: 'EVT-115', sport: 'Athletics - 4x100m Relay', division: 'SECONDARY', gender: 'BOYS', status: 'PROVISIONAL', gold: 'BUE', silver: 'NAS', bronze: 'CAR', updatedAt: 'Pending Verification' },
+      { id: 'EVT-116', sport: 'Football', division: 'SECONDARY', gender: 'BOYS', status: 'PROVISIONAL', gold: 'TUB', silver: 'MAG', bronze: 'BUE', updatedAt: 'Pending Verification' }
+    ];
+
+    const UPCOMING_SIMULATION_POOL = [
+      { sport: 'Athletics - Long Jump', division: 'SECONDARY', gender: 'GIRLS' },
+      { sport: 'Swimming - 100m Backstroke', division: 'SECONDARY', gender: 'BOYS' },
+      { sport: 'Arnis - Full Contact Live Stick', division: 'SECONDARY', gender: 'BOYS' },
+      { sport: 'Table Tennis - Doubles', division: 'ELEMENTARY', gender: 'GIRLS' },
+      { sport: 'Athletics - 400m Hurdles', division: 'SECONDARY', gender: 'BOYS' },
+      { sport: 'Badminton - Mixed Doubles', division: 'SECONDARY', gender: 'GIRLS' },
+      { sport: 'Chess - Blitz Individual', division: 'ELEMENTARY', gender: 'BOYS' },
+      { sport: 'Taekwondo - Poomsae Individual', division: 'ELEMENTARY', gender: 'GIRLS' }
+    ];
+
+    // Application State
+    let appState = {
+      viewMode: 'tally',         // 'tally' | 'events'
+      divisionFilter: 'OVERALL', // 'OVERALL' | 'ELEMENTARY' | 'SECONDARY'
+      genderFilter: 'ALL',       // 'ALL' | 'BOYS' | 'GIRLS'
+      eventStatusFilter: 'ALL',  // 'ALL' | 'FINAL' | 'PROVISIONAL'
+      searchQuery: '',
+      sortMode: 'olympic',       // 'olympic' | 'total'
+      events: [],
+      directStandingsOverride: null, // Used when scraping direct Gold/Silver/Bronze totals from agnortedam2026.site
+      recentlyUpdatedDelegations: new Set(),
+      lastUpdated: new Date(),
+      config: { ...DEFAULT_BACKEND_CONFIG },
+      pollTimer: null
+    };
+
+    const STORAGE_KEYS = {
+      EVENTS: 'adn_dam2026_events_v2',
+      OVERRIDE: 'adn_dam2026_override_v2',
+      CONFIG: 'adn_dam2026_config_v2',
+      LAST_SYNC: 'adn_dam2026_last_sync_v2'
+    };
+
+    // =========================================================================
+    // INITIALIZATION & DATA LOADING
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSavedConfig();
+      loadCachedOrInitialEvents();
+      populateEncoderDropdowns();
+      setupNetworkListeners();
+      renderAll();
+      startSyncLoop();
+    });
+
+    function loadSavedConfig() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEYS.CONFIG);
+        if (saved) {
+          appState.config = { ...DEFAULT_BACKEND_CONFIG, ...JSON.parse(saved) };
+        }
+      } catch (e) {
+        console.warn('Unable to read saved config:', e);
+      }
+      document.getElementById('cfg-mode').value = appState.config.mode;
+      document.getElementById('cfg-url').value = appState.config.url || '';
+      document.getElementById('cfg-proxy').value = appState.config.corsProxy || '';
+      document.getElementById('cfg-key').value = appState.config.anonKey || '';
+      document.getElementById('cfg-interval').value = appState.config.pollIntervalSec || 15;
+    }
+
+    function loadCachedOrInitialEvents() {
+      try {
+        const cachedOverride = localStorage.getItem(STORAGE_KEYS.OVERRIDE);
+        if (cachedOverride) {
+          appState.directStandingsOverride = JSON.parse(cachedOverride);
+        }
+        const cached = localStorage.getItem(STORAGE_KEYS.EVENTS);
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            appState.events = parsed;
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn('Cache read failed:', e);
+      }
+      appState.events = [...INITIAL_EVENTS];
+      persistEventsCache();
+    }
+
+    function persistEventsCache() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.EVENTS, JSON.stringify(appState.events));
+        if (appState.directStandingsOverride) {
+          localStorage.setItem(STORAGE_KEYS.OVERRIDE, JSON.stringify(appState.directStandingsOverride));
+        } else {
+          localStorage.removeItem(STORAGE_KEYS.OVERRIDE);
+        }
+        localStorage.setItem(STORAGE_KEYS.LAST_SYNC, new Date().toISOString());
+      } catch (e) {
+        console.warn('Cache write failed:', e);
+      }
+    }
+
+    // =========================================================================
+    // LIVE SYNC WITH AGNORTEDAM2026.SITE / APPS SCRIPT / SUPABASE
+    // =========================================================================
+    function startSyncLoop() {
+      if (appState.pollTimer) clearInterval(appState.pollTimer);
+      updateConnectionBadge();
+
+      if (appState.config.mode !== 'local_standings' && appState.config.url) {
+        fetchRemoteData();
+        const ms = Math.max(5, Number(appState.config.pollIntervalSec || 15)) * 1000;
+        appState.pollTimer = setInterval(fetchRemoteData, ms);
+      }
+    }
+
+    async function manualSyncNow() {
+      const icon = document.getElementById('sync-icon');
+      icon.classList.add('animate-spin');
+      await fetchRemoteData(true);
+      setTimeout(() => icon.classList.remove('animate-spin'), 650);
+    }
+
+    async function fetchRemoteData(isManual = false) {
+      if (!navigator.onLine) return;
+      const { mode, url, corsProxy, anonKey, eventsTable } = appState.config;
+      if (!url || mode === 'local_standings') {
+        if (isManual) showToast('LOCAL MODE', 'Running on local tabulation data.');
+        return;
+      }
+
+      try {
+        let endpoint = url.trim();
+        const headers = { 'Accept': 'application/json, text/html, text/plain' };
+
+        if (mode === 'supabase') {
+          const baseUrl = endpoint.replace(/\/$/, '');
+          endpoint = `${baseUrl}/rest/v1/${eventsTable}?select=*&order=id.desc`;
+          if (anonKey) {
+            headers['apikey'] = anonKey;
+            headers['Authorization'] = `Bearer ${anonKey}`;
+          }
+        } else if (mode === 'agnortedam_mirror') {
+          const isSameOrigin = endpoint.startsWith(window.location.origin);
+          if (!isSameOrigin && corsProxy && !endpoint.startsWith(corsProxy)) {
+            endpoint = `${corsProxy}${encodeURIComponent(endpoint)}`;
+          }
+        }
+
+        const response = await fetch(endpoint, { headers, cache: 'no-store' });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const rawText = await response.text();
+
+        const parsedSuccess = parseAndApplyExternalPayload(rawText, isManual);
+        if (parsedSuccess) {
+          updateConnectionBadge('SYNCED • AGNORTEDAM2026');
+        } else {
+          updateConnectionBadge('CONNECTED • CACHED');
+          if (isManual) {
+            showToast('LIVE STANDINGS READY', 'Using cached ADELNAA 2026 standings.');
+          }
+        }
+      } catch (err) {
+        console.warn('Live mirror fetch fallback to cached standings:', err);
+        updateConnectionBadge('CACHED STANDINGS');
+        if (isManual) {
+          showToast('SYNC NOTICE', 'Using cached standings (remote source unreachable or CORS restricted).');
+        }
+      }
+    }
+
+    /**
+     * Parses JSON arrays/objects, HTML tables/embedded JSON from agnortedam2026.site,
+     * or CSV/TSV pasted rows into live dashboard data.
+     */
+    function parseAndApplyExternalPayload(rawText, notifyUser = false) {
+      if (!rawText || !rawText.trim()) return false;
+      const trimmed = rawText.trim();
+
+      // 1. Only attempt JSON.parse if payload actually starts with '{' or '['
+      if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+        try {
+          const json = JSON.parse(trimmed);
+          const list = Array.isArray(json) ? json : (json.events || json.data || json.standings || json.tally);
+          if (Array.isArray(list) && list.length > 0) {
+            return applyStructuredRecords(list, notifyUser);
+          }
+        } catch (_) {
+          // Fall through to HTML/CSV inspection
+        }
+      }
+
+      // 2. Check if HTML contains embedded JSON script tags (__NEXT_DATA__, application/json, etc.) or <table> rows
+      if (trimmed.includes('<')) {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(trimmed, 'text/html');
+
+        const jsonScripts = doc.querySelectorAll('script[type="application/json"], script#__NEXT_DATA__');
+        for (const sc of jsonScripts) {
+          try {
+            const embedded = JSON.parse(sc.textContent);
+            const foundArray = deepFindEventsOrStandings(embedded);
+            if (foundArray && foundArray.length > 0) {
+              return applyStructuredRecords(foundArray, notifyUser);
+            }
+          } catch (_) {}
+        }
+
+        const rows = Array.from(doc.querySelectorAll('tr'));
+        const extractedRows = [];
+        rows.forEach(tr => {
+          const cells = Array.from(tr.querySelectorAll('td, th')).map(c => c.textContent.trim());
+          if (cells.length >= 4) {
+            const matchedDel = matchDelegationFromText(cells.join(' '));
+            const nums = cells.map(c => parseInt(c, 10)).filter(n => !isNaN(n));
+            if (matchedDel && nums.length >= 3) {
+              extractedRows.push({
+                id: matchedDel.id,
+                gold: nums[0],
+                silver: nums[1],
+                bronze: nums[2]
+              });
+            }
+          }
+        });
+
+        if (extractedRows.length >= 3) {
+          const overrideMap = {};
+          extractedRows.forEach(r => {
+            overrideMap[r.id] = { gold: r.gold, silver: r.silver, bronze: r.bronze };
+          });
+          appState.directStandingsOverride = overrideMap;
+          appState.lastUpdated = new Date();
+          persistEventsCache();
+          renderAll();
+          if (notifyUser) showToast('AGNORTEDAM2026 SYNCED', `Updated medal counts for ${extractedRows.length} municipalities.`);
+          return true;
+        }
+      }
+
+      // 3. Try CSV / Tab-separated lines (e.g. "Buenavista, 12, 8, 5")
+      const lines = trimmed.split(/\r?\n/).filter(Boolean);
+      const csvRows = [];
+      lines.forEach(line => {
+        const parts = line.split(/,|\t|\|/).map(p => p.trim());
+        if (parts.length >= 4) {
+          const matchedDel = matchDelegationFromText(parts[0]);
+          const nums = parts.slice(1).map(p => parseInt(p, 10)).filter(n => !isNaN(n));
+          if (matchedDel && nums.length >= 3) {
+            csvRows.push({ id: matchedDel.id, gold: nums[0], silver: nums[1], bronze: nums[2] });
+          }
+        }
+      });
+
+      if (csvRows.length > 0) {
+        const overrideMap = { ...(appState.directStandingsOverride || {}) };
+        csvRows.forEach(r => {
+          overrideMap[r.id] = { gold: r.gold, silver: r.silver, bronze: r.bronze };
+        });
+        appState.directStandingsOverride = overrideMap;
+        appState.lastUpdated = new Date();
+        persistEventsCache();
+        renderAll();
+        if (notifyUser) showToast('STANDINGS IMPORTED', `Loaded ${csvRows.length} municipality medal totals.`);
+        return true;
+      }
+
+      return false;
+    }
+
+    function applyStructuredRecords(records, notifyUser) {
+      const sample = records[0] || {};
+      if ('sport' in sample || 'event' in sample || 'event_name' in sample) {
+        appState.directStandingsOverride = null;
+        appState.events = records.map((row, idx) => ({
+          id: row.id || `SYNC-${idx + 1}`,
+          sport: row.sport || row.event || row.event_name || 'Athletic Event',
+          division: String(row.division || 'SECONDARY').toUpperCase(),
+          gender: String(row.gender || 'BOYS').toUpperCase(),
+          status: String(row.status || 'FINAL').toUpperCase(),
+          gold: resolveDelegationId(row.gold || row.gold_unit || ''),
+          silver: resolveDelegationId(row.silver || row.silver_unit || ''),
+          bronze: resolveDelegationId(row.bronze || row.bronze_unit || ''),
+          updatedAt: row.updated_at || row.updatedAt || 'Live Sync'
+        }));
+        appState.lastUpdated = new Date();
+        persistEventsCache();
+        renderAll();
+        if (notifyUser) showToast('LIVE EVENTS SYNCED', `Loaded ${appState.events.length} official events.`);
+        return true;
+      }
+
+      if ('gold' in sample && ('delegation' in sample || 'municipality' in sample || 'name' in sample || 'id' in sample)) {
+        const overrideMap = {};
+        records.forEach(row => {
+          const id = resolveDelegationId(row.id || row.delegation || row.municipality || row.name || '');
+          if (id) {
+            overrideMap[id] = {
+              gold: Number(row.gold || 0),
+              silver: Number(row.silver || 0),
+              bronze: Number(row.bronze || 0)
+            };
+          }
+        });
+        if (Object.keys(overrideMap).length > 0) {
+          appState.directStandingsOverride = overrideMap;
+          appState.lastUpdated = new Date();
+          persistEventsCache();
+          renderAll();
+          if (notifyUser) showToast('MEDAL TALLY SYNCED', `Updated live totals from remote source.`);
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function deepFindEventsOrStandings(obj, depth = 0) {
+      if (!obj || typeof obj !== 'object' || depth > 6) return null;
+      if (Array.isArray(obj) && obj.length > 0 && typeof obj[0] === 'object') {
+        const keys = Object.keys(obj[0]);
+        if (keys.includes('gold') && (keys.includes('sport') || keys.includes('municipality') || keys.includes('delegation') || keys.includes('name'))) {
+          return obj;
+        }
+      }
+      for (const val of Object.values(obj)) {
+        const found = deepFindEventsOrStandings(val, depth + 1);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function matchDelegationFromText(text) {
+      const lower = String(text || '').toLowerCase();
+      return DELEGATIONS.find(d =>
+        lower.includes(d.name.toLowerCase()) ||
+        d.aliases.some(a => lower.includes(a))
+      );
+    }
+
+    function resolveDelegationId(rawVal) {
+      const clean = String(rawVal || '').trim();
+      const upper = clean.toUpperCase();
+      const byId = DELEGATIONS.find(d => d.id === upper);
+      if (byId) return byId.id;
+      const byName = matchDelegationFromText(clean);
+      return byName ? byName.id : upper;
+    }
+
+    function updateConnectionBadge(customLabel) {
+      const badge = document.getElementById('connection-badge');
+      const label = document.getElementById('connection-label');
+      const dot = document.getElementById('connection-dot');
+      const ping = document.getElementById('connection-ping');
+
+      if (!navigator.onLine) {
+        badge.className = 'inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-500/50 text-amber-300 font-semibold tracking-wide';
+        dot.className = 'relative inline-flex rounded-full h-2 w-2 bg-amber-400';
+        ping.className = 'hidden';
+        label.textContent = 'OFFLINE — CACHED';
+        return;
+      }
+
+      badge.className = 'inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-semibold tracking-wide';
+      dot.className = 'relative inline-flex rounded-full h-2 w-2 bg-emerald-400';
+      ping.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75';
+
+      if (customLabel) {
+        label.textContent = customLabel;
+      } else {
+        label.textContent = appState.config.mode === 'agnortedam_mirror' ? 'LIVE • AGNORTEDAM2026' : 'LIVE SCOREBOARD';
+      }
+    }
+
+    function setupNetworkListeners() {
+      const syncOnlineStatus = () => {
+        const offlineBanner = document.getElementById('offline-banner');
+        if (navigator.onLine) {
+          offlineBanner.classList.add('hidden');
+          updateConnectionBadge();
+          if (appState.config.mode !== 'local_standings') fetchRemoteData();
+        } else {
+          offlineBanner.classList.remove('hidden');
+          updateConnectionBadge();
+        }
+      };
+      window.addEventListener('online', syncOnlineStatus);
+      window.addEventListener('offline', syncOnlineStatus);
+      syncOnlineStatus();
+    }
+
+    // =========================================================================
+    // MEDAL TALLY COMPUTATION ENGINE
+    // =========================================================================
+    function getFilteredFinalEvents() {
+      return appState.events.filter(ev => {
+        if (ev.status !== 'FINAL') return false;
+        if (appState.divisionFilter !== 'OVERALL' && ev.division !== appState.divisionFilter) return false;
+        if (appState.genderFilter !== 'ALL' && ev.gender !== appState.genderFilter) return false;
+        return true;
+      });
+    }
+
+    function computeStandings() {
+      const finalEvents = getFilteredFinalEvents();
+
+      // Initialize map for all 10 Agusan del Norte municipalities
+      const tallyMap = {};
+      DELEGATIONS.forEach(del => {
+        tallyMap[del.id] = {
+          ...del,
+          gold: 0,
+          silver: 0,
+          bronze: 0,
+          total: 0,
+          wonEvents: []
+        };
+      });
+
+      // If direct standings override was imported/scraped from agnortedam2026.site on OVERALL + ALL
+      if (
+        appState.directStandingsOverride &&
+        appState.divisionFilter === 'OVERALL' &&
+        appState.genderFilter === 'ALL'
+      ) {
+        Object.entries(appState.directStandingsOverride).forEach(([delId, counts]) => {
+          if (tallyMap[delId]) {
+            tallyMap[delId].gold = Number(counts.gold || 0);
+            tallyMap[delId].silver = Number(counts.silver || 0);
+            tallyMap[delId].bronze = Number(counts.bronze || 0);
+            tallyMap[delId].total = tallyMap[delId].gold + tallyMap[delId].silver + tallyMap[delId].bronze;
+          }
+        });
+      } else {
+        finalEvents.forEach(ev => {
+          if (ev.gold && tallyMap[ev.gold]) {
+            tallyMap[ev.gold].gold += 1;
+            tallyMap[ev.gold].total += 1;
+            tallyMap[ev.gold].wonEvents.push({ ...ev, medal: 'GOLD' });
+          }
+          if (ev.silver && tallyMap[ev.silver]) {
+            tallyMap[ev.silver].silver += 1;
+            tallyMap[ev.silver].total += 1;
+            tallyMap[ev.silver].wonEvents.push({ ...ev, medal: 'SILVER' });
+          }
+          if (ev.bronze && tallyMap[ev.bronze]) {
+            tallyMap[ev.bronze].bronze += 1;
+            tallyMap[ev.bronze].total += 1;
+            tallyMap[ev.bronze].wonEvents.push({ ...ev, medal: 'BRONZE' });
+          }
+        });
+      }
+
+      let standings = Object.values(tallyMap);
+
+      // Sort by Olympic Standard or Total Medals
+      standings.sort((a, b) => {
+        if (appState.sortMode === 'total') {
+          if (b.total !== a.total) return b.total - a.total;
+          if (b.gold !== a.gold) return b.gold - a.gold;
+          if (b.silver !== a.silver) return b.silver - a.silver;
+          return a.name.localeCompare(b.name);
+        } else {
+          if (b.gold !== a.gold) return b.gold - a.gold;
+          if (b.silver !== a.silver) return b.silver - a.silver;
+          if (b.bronze !== a.bronze) return b.bronze - a.bronze;
+          return a.name.localeCompare(b.name);
+        }
+      });
+
+      // Assign standard competition rank (ties share rank)
+      standings.forEach((item, idx) => {
+        if (idx === 0) {
+          item.rank = 1;
+        } else {
+          const prev = standings[idx - 1];
+          const isTie = appState.sortMode === 'total'
+            ? (item.total === prev.total && item.gold === prev.gold && item.silver === prev.silver)
+            : (item.gold === prev.gold && item.silver === prev.silver && item.bronze === prev.bronze);
+          item.rank = isTie ? prev.rank : idx + 1;
+        }
+      });
+
+      return standings;
+    }
+
+    // =========================================================================
+    // RENDERING PIPELINE
+    // =========================================================================
+    function renderAll() {
+      const standings = computeStandings();
+      renderHeaderStats(standings);
+      renderTicker();
+      renderPodium(standings);
+      renderLeaderboard(standings);
+      renderEventsView();
+
+      const timeStr = appState.lastUpdated.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      document.getElementById('last-updated-text').textContent = `Updated: ${timeStr}`;
+      document.getElementById('podium-scope-label').textContent = `${appState.divisionFilter} • ${appState.genderFilter}`;
+    }
+
+    function renderHeaderStats(standings) {
+      const finalCount = appState.events.filter(e => e.status === 'FINAL').length;
+      const totalEvents = appState.events.length;
+      const totalMedals = standings.reduce((sum, d) => sum + d.total, 0);
+
+      document.getElementById('stat-final-events').textContent = finalCount;
+      document.getElementById('stat-total-events').textContent = `of ${totalEvents} Recorded`;
+      document.getElementById('stat-total-medals').textContent = totalMedals;
+      document.getElementById('stat-delegations').textContent = DELEGATIONS.length;
+      document.getElementById('event-count-pill').textContent = totalEvents;
+    }
+
+    function renderTicker() {
+      const ticker = document.getElementById('ticker-content');
+      const latest = appState.events.slice(0, 8);
+      const delMap = Object.fromEntries(DELEGATIONS.map(d => [d.id, d.name]));
+
+      const itemsHtml = latest.map(ev => {
+        const badge = ev.status === 'FINAL'
+          ? '<span class="text-emerald-400 font-bold">[FINAL]</span>'
+          : '<span class="text-amber-400 font-bold">[PROVISIONAL]</span>';
+        return `
+          <span class="inline-flex items-center gap-2">
+            ${badge}
+            <strong class="text-white">${escapeHtml(ev.sport)}</strong>
+            <span class="text-slate-400">(${ev.division} ${ev.gender}):</span>
+            <span class="text-amber-300 font-semibold">🥇 ${escapeHtml(delMap[ev.gold] || ev.gold)}</span>
+            <span class="text-slate-300">🥈 ${escapeHtml(delMap[ev.silver] || ev.silver)}</span>
+            <span class="text-orange-300">🥉 ${escapeHtml(delMap[ev.bronze] || ev.bronze)}</span>
+          </span>
+        `;
+      }).join('<span class="text-slate-600 mx-4">•</span>');
+
+      // Duplicate content for seamless infinite loop
+      ticker.innerHTML = itemsHtml + '<span class="text-slate-600 mx-4">•</span>' + itemsHtml;
+    }
+
+    function renderPodium(standings) {
+      const grid = document.getElementById('podium-grid');
+      const top3 = standings.slice(0, 3);
+
+      const podiumStyles = [
+        {
+          cardClass: 'podium-1 bg-gradient-to-br from-amber-500/15 via-stadium-850 to-stadium-950',
+          badgeClass: 'medal-gold',
+          rankText: '1ST PLACE • LEADER',
+          accentText: 'text-amber-400'
+        },
+        {
+          cardClass: 'podium-2 bg-gradient-to-br from-slate-300/10 via-stadium-850 to-stadium-950',
+          badgeClass: 'medal-silver',
+          rankText: '2ND PLACE',
+          accentText: 'text-slate-200'
+        },
+        {
+          cardClass: 'podium-3 bg-gradient-to-br from-orange-500/10 via-stadium-850 to-stadium-950',
+          badgeClass: 'medal-bronze',
+          rankText: '3RD PLACE',
+          accentText: 'text-orange-300'
+        }
+      ];
+
+      grid.innerHTML = top3.map((del, idx) => {
+        const style = podiumStyles[idx];
+        return `
+          <div onclick="openDelegationModal('${del.id}')"
+            class="broadcast-card ${style.cardClass} rounded-2xl p-4 sm:p-5 cursor-pointer hover:-translate-y-1 transition-all duration-200 group relative overflow-hidden">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded font-athletic font-bold text-xs tracking-wider uppercase ${style.badgeClass}">
+                  ${style.rankText}
+                </span>
+                <h3 class="font-display text-3xl sm:text-4xl font-bold uppercase text-white mt-2 group-hover:text-amber-300 transition leading-none">
+                  ${escapeHtml(del.name)}
+                </h3>
+                <p class="text-xs text-slate-400 mt-1">${escapeHtml(del.district)}</p>
+              </div>
+              <div class="text-right">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Total</div>
+                <div class="font-display text-4xl sm:text-5xl font-bold ${style.accentText} tabular-nums leading-none">
+                  ${del.total}
+                </div>
+              </div>
+            </div>
+
+            <!-- Gold / Silver / Bronze Breakdown Bar -->
+            <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-slate-700/60 text-center">
+              <div class="rounded-lg bg-amber-500/15 border border-amber-500/30 py-1.5 px-2">
+                <div class="text-[10px] font-bold text-amber-400 uppercase">Gold</div>
+                <div class="font-athletic text-xl font-bold text-amber-300 tabular-nums">${del.gold}</div>
+              </div>
+              <div class="rounded-lg bg-slate-400/10 border border-slate-400/25 py-1.5 px-2">
+                <div class="text-[10px] font-bold text-slate-300 uppercase">Silver</div>
+                <div class="font-athletic text-xl font-bold text-white tabular-nums">${del.silver}</div>
+              </div>
+              <div class="rounded-lg bg-orange-500/10 border border-orange-500/25 py-1.5 px-2">
+                <div class="text-[10px] font-bold text-orange-400 uppercase">Bronze</div>
+                <div class="font-athletic text-xl font-bold text-orange-300 tabular-nums">${del.bronze}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderLeaderboard(standings) {
+      const tbody = document.getElementById('leaderboard-body');
+      const query = appState.searchQuery.trim().toLowerCase();
+
+      const filtered = query
+        ? standings.filter(d => d.name.toLowerCase().includes(query) || d.id.toLowerCase().includes(query) || d.district.toLowerCase().includes(query))
+        : standings;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-12 text-center text-slate-400">
+              No delegations match "<strong class="text-white">${escapeHtml(appState.searchQuery)}</strong>".
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      const maxTotal = Math.max(1, ...standings.map(s => s.total));
+
+      tbody.innerHTML = filtered.map(del => {
+        let rankBadge = `<span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-800/90 text-slate-300 font-athletic font-bold text-base tabular-nums">${del.rank}</span>`;
+        if (del.rank === 1) {
+          rankBadge = `<span class="inline-flex items-center justify-center w-8 h-8 rounded-lg medal-gold font-athletic font-bold text-base tabular-nums">1</span>`;
+        } else if (del.rank === 2) {
+          rankBadge = `<span class="inline-flex items-center justify-center w-8 h-8 rounded-lg medal-silver font-athletic font-bold text-base tabular-nums">2</span>`;
+        } else if (del.rank === 3) {
+          rankBadge = `<span class="inline-flex items-center justify-center w-8 h-8 rounded-lg medal-bronze font-athletic font-bold text-base tabular-nums">3</span>`;
+        }
+
+        const goldPct = (del.gold / maxTotal) * 100;
+        const silverPct = (del.silver / maxTotal) * 100;
+        const bronzePct = (del.bronze / maxTotal) * 100;
+        const isFlashing = appState.recentlyUpdatedDelegations.has(del.id) ? 'row-updated' : '';
+
+        return `
+          <tr onclick="openDelegationModal('${del.id}')"
+            class="${isFlashing} hover:bg-blue-950/35 transition cursor-pointer group">
+            <td class="py-3.5 pl-4 sm:pl-6 pr-2 text-center">${rankBadge}</td>
+            <td class="py-3.5 px-3">
+              <div class="flex items-center gap-2.5">
+                <span class="hidden sm:inline-flex items-center justify-center px-2 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-xs font-bold text-blue-300">
+                  ${del.id}
+                </span>
+                <div>
+                  <div class="font-bold text-white text-sm sm:text-base group-hover:text-amber-300 transition">
+                    ${escapeHtml(del.name)}
+                  </div>
+                  <div class="text-[11px] text-slate-400">${escapeHtml(del.district)}</div>
+                </div>
+              </div>
+            </td>
+            <td class="py-3.5 px-2 sm:px-4 text-center">
+              <span class="inline-flex items-center justify-center min-w-[2.4rem] px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/35 font-athletic text-lg sm:text-xl font-bold text-amber-300 tabular-nums">
+                ${del.gold}
+              </span>
+            </td>
+            <td class="py-3.5 px-2 sm:px-4 text-center">
+              <span class="inline-flex items-center justify-center min-w-[2.4rem] px-2.5 py-1 rounded-lg bg-slate-400/10 border border-slate-400/25 font-athletic text-lg sm:text-xl font-bold text-slate-200 tabular-nums">
+                ${del.silver}
+              </span>
+            </td>
+            <td class="py-3.5 px-2 sm:px-4 text-center">
+              <span class="inline-flex items-center justify-center min-w-[2.4rem] px-2.5 py-1 rounded-lg bg-orange-500/10 border border-orange-500/25 font-athletic text-lg sm:text-xl font-bold text-orange-300 tabular-nums">
+                ${del.bronze}
+              </span>
+            </td>
+            <td class="py-3.5 px-3 sm:px-5 text-center">
+              <span class="font-display text-2xl sm:text-3xl font-bold text-white tabular-nums">
+                ${del.total}
+              </span>
+            </td>
+            <td class="py-3.5 pl-3 pr-6 hidden lg:table-cell">
+              <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden flex border border-slate-800">
+                <div style="width: ${goldPct}%" class="bg-amber-400 h-full transition-all duration-500" title="Gold: ${del.gold}"></div>
+                <div style="width: ${silverPct}%" class="bg-slate-300 h-full transition-all duration-500" title="Silver: ${del.silver}"></div>
+                <div style="width: ${bronzePct}%" class="bg-orange-500 h-full transition-all duration-500" title="Bronze: ${del.bronze}"></div>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderEventsView() {
+      const grid = document.getElementById('events-grid');
+      const showingText = document.getElementById('events-showing-text');
+      const delMap = Object.fromEntries(DELEGATIONS.map(d => [d.id, d.name]));
+      const query = appState.searchQuery.trim().toLowerCase();
+
+      const filteredEvents = appState.events.filter(ev => {
+        if (appState.divisionFilter !== 'OVERALL' && ev.division !== appState.divisionFilter) return false;
+        if (appState.genderFilter !== 'ALL' && ev.gender !== appState.genderFilter) return false;
+        if (appState.eventStatusFilter !== 'ALL' && ev.status !== appState.eventStatusFilter) return false;
+        if (query) {
+          const gName = (delMap[ev.gold] || '').toLowerCase();
+          const sName = (delMap[ev.silver] || '').toLowerCase();
+          const bName = (delMap[ev.bronze] || '').toLowerCase();
+          const matchSport = ev.sport.toLowerCase().includes(query);
+          if (!matchSport && !gName.includes(query) && !sName.includes(query) && !bName.includes(query)) {
+            return false;
+          }
+        }
+        return true;
+      });
+
+      showingText.textContent = `Showing ${filteredEvents.length} event${filteredEvents.length === 1 ? '' : 's'}`;
+
+      if (filteredEvents.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full broadcast-card rounded-2xl p-10 text-center text-slate-400">
+            No sport events match your active filters.
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filteredEvents.map(ev => {
+        const isFinal = ev.status === 'FINAL';
+        const statusBadge = isFinal
+          ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold uppercase tracking-wider">FINAL</span>`
+          : `<span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[11px] font-bold uppercase tracking-wider">PROVISIONAL</span>`;
+
+        return `
+          <div class="broadcast-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between border-t-2 ${isFinal ? 'border-t-emerald-500' : 'border-t-amber-500'}">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-blue-300">
+                  <span>${ev.division}</span>
+                  <span class="text-slate-600">•</span>
+                  <span>${ev.gender}</span>
+                </div>
+                ${statusBadge}
+              </div>
+
+              <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase text-white leading-tight">
+                ${escapeHtml(ev.sport)}
+              </h3>
+            </div>
+
+            <div class="mt-4 space-y-2 text-xs sm:text-sm">
+              <div class="flex items-center justify-between p-2 rounded-xl bg-amber-500/10 border border-amber-500/25">
+                <span class="font-bold text-amber-300">🥇 GOLD</span>
+                <span class="font-bold text-white">${escapeHtml(delMap[ev.gold] || ev.gold)}</span>
+              </div>
+              <div class="flex items-center justify-between p-2 rounded-xl bg-slate-400/10 border border-slate-400/20">
+                <span class="font-bold text-slate-300">🥈 SILVER</span>
+                <span class="font-semibold text-slate-200">${escapeHtml(delMap[ev.silver] || ev.silver)}</span>
+              </div>
+              <div class="flex items-center justify-between p-2 rounded-xl bg-orange-500/10 border border-orange-500/20">
+                <span class="font-bold text-orange-300">🥉 BRONZE</span>
+                <span class="font-semibold text-slate-200">${escapeHtml(delMap[ev.bronze] || ev.bronze)}</span>
+              </div>
+            </div>
+
+            <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+              <span>ID: ${escapeHtml(ev.id)}</span>
+              <span>${escapeHtml(ev.updatedAt || 'Official')}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // INTERACTIVE CONTROLS & FILTER HANDLERS
+    // =========================================================================
+    function setViewMode(mode) {
+      appState.viewMode = mode;
+      const tabTally = document.getElementById('tab-tally');
+      const tabEvents = document.getElementById('tab-events');
+      const viewTally = document.getElementById('view-tally');
+      const viewEvents = document.getElementById('view-events');
+      const sortWrapper = document.getElementById('sort-control-wrapper');
+
+      if (mode === 'tally') {
+        tabTally.className = 'flex items-center gap-2 px-4 py-2 rounded-lg font-athletic text-base sm:text-lg font-bold uppercase tracking-wider transition cursor-pointer bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-950';
+        tabEvents.className = 'flex items-center gap-2 px-4 py-2 rounded-lg font-athletic text-base sm:text-lg font-bold uppercase tracking-wider transition cursor-pointer text-slate-400 hover:text-white';
+        viewTally.classList.remove('hidden');
+        viewEvents.classList.add('hidden');
+        sortWrapper.classList.remove('hidden');
+      } else {
+        tabEvents.className = 'flex items-center gap-2 px-4 py-2 rounded-lg font-athletic text-base sm:text-lg font-bold uppercase tracking-wider transition cursor-pointer bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-950';
+        tabTally.className = 'flex items-center gap-2 px-4 py-2 rounded-lg font-athletic text-base sm:text-lg font-bold uppercase tracking-wider transition cursor-pointer text-slate-400 hover:text-white';
+        viewEvents.classList.remove('hidden');
+        viewTally.classList.add('hidden');
+        sortWrapper.classList.add('hidden');
+      }
+    }
+
+    function setDivisionFilter(div) {
+      appState.divisionFilter = div;
+      document.querySelectorAll('.div-pill').forEach(btn => {
+        if (btn.dataset.div === div) {
+          btn.className = 'div-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold uppercase tracking-wide transition cursor-pointer bg-amber-500 text-slate-950';
+        } else {
+          btn.className = 'div-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold uppercase tracking-wide transition cursor-pointer text-slate-400 hover:text-white';
+        }
+      });
+      renderAll();
+    }
+
+    function setGenderFilter(gen) {
+      appState.genderFilter = gen;
+      document.querySelectorAll('.gen-pill').forEach(btn => {
+        if (btn.dataset.gen === gen) {
+          btn.className = 'gen-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold uppercase tracking-wide transition cursor-pointer bg-blue-600 text-white';
+        } else {
+          btn.className = 'gen-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold uppercase tracking-wide transition cursor-pointer text-slate-400 hover:text-white';
+        }
+      });
+      renderAll();
+    }
+
+    function setEventStatusFilter(status) {
+      appState.eventStatusFilter = status;
+      document.querySelectorAll('.estatus-pill').forEach(btn => {
+        if (btn.dataset.estatus === status) {
+          btn.className = 'estatus-pill px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-slate-700 text-white cursor-pointer';
+        } else {
+          btn.className = 'estatus-pill px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-slate-900 text-slate-400 hover:text-white border border-slate-800 cursor-pointer';
+        }
+      });
+      renderEventsView();
+    }
+
+    function setSortMode(mode) {
+      appState.sortMode = mode;
+      renderAll();
+    }
+
+    function handleSearch(val) {
+      appState.searchQuery = val;
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (val.trim().length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderAll();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('search-input');
+      input.value = '';
+      handleSearch('');
+    }
+
+    // =========================================================================
+    // DELEGATION DETAIL MODAL
+    // =========================================================================
+    function openDelegationModal(delId) {
+      const standings = computeStandings();
+      const del = standings.find(d => d.id === delId);
+      if (!del) return;
+
+      document.getElementById('modal-del-rank').textContent = `RANK #${del.rank} • ${appState.divisionFilter}`;
+      document.getElementById('modal-del-code').textContent = del.id;
+      document.getElementById('modal-del-name').textContent = del.name;
+      document.getElementById('modal-del-gold').textContent = del.gold;
+      document.getElementById('modal-del-silver').textContent = del.silver;
+      document.getElementById('modal-del-bronze').textContent = del.bronze;
+      document.getElementById('modal-del-total').textContent = del.total;
+
+      const listContainer = document.getElementById('modal-del-events');
+      if (del.wonEvents.length === 0) {
+        listContainer.innerHTML = `
+          <div class="text-center py-8 text-slate-400 text-sm">
+            No official FINAL medals recorded yet for ${escapeHtml(del.name)} in this filter category.
+          </div>
+        `;
+      } else {
+        listContainer.innerHTML = del.wonEvents.map(ev => {
+          const badge = ev.medal === 'GOLD'
+            ? '<span class="px-2.5 py-1 rounded-lg medal-gold font-athletic font-bold text-xs uppercase">🥇 GOLD</span>'
+            : ev.medal === 'SILVER'
+              ? '<span class="px-2.5 py-1 rounded-lg medal-silver font-athletic font-bold text-xs uppercase">🥈 SILVER</span>'
+              : '<span class="px-2.5 py-1 rounded-lg medal-bronze font-athletic font-bold text-xs uppercase">🥉 BRONZE</span>';
+
+          return `
+            <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-stadium-950/90 border border-slate-800">
+              <div>
+                <div class="font-bold text-white text-sm">${escapeHtml(ev.sport)}</div>
+                <div class="text-xs text-slate-400">${ev.division} • ${ev.gender} • ${escapeHtml(ev.updatedAt || 'Official')}</div>
+              </div>
+              ${badge}
+            </div>
+          `;
+        }).join('');
+      }
+
+      const modal = document.getElementById('delegation-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDelegationModal() {
+      const modal = document.getElementById('delegation-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // OFFICIAL ENCODER & LIVE SIMULATION
+    // =========================================================================
+    function populateEncoderDropdowns() {
+      const optionsHtml = DELEGATIONS.map(d => `<option value="${d.id}">${d.name} (${d.id})</option>`).join('');
+      document.querySelectorAll('.enc-del-select').forEach((sel, idx) => {
+        sel.innerHTML = optionsHtml;
+        if (DELEGATIONS[idx]) sel.value = DELEGATIONS[idx].id;
+      });
+    }
+
+    function openEncoderModal() {
+      const modal = document.getElementById('encoder-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEncoderModal() {
+      const modal = document.getElementById('encoder-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitNewEventResult(e) {
+      e.preventDefault();
+      const sport = document.getElementById('enc-sport').value.trim();
+      const status = document.getElementById('enc-status').value;
+      const division = document.getElementById('enc-division').value;
+      const gender = document.getElementById('enc-gender').value;
+      const gold = document.getElementById('enc-gold').value;
+      const silver = document.getElementById('enc-silver').value;
+      const bronze = document.getElementById('enc-bronze').value;
+
+      if (!sport) return;
+
+      const newEvent = {
+        id: `EVT-${Math.floor(200 + Math.random() * 799)}`,
+        sport,
+        division,
+        gender,
+        status,
+        gold,
+        silver,
+        bronze,
+        updatedAt: 'Just now'
+      };
+
+      pushIncomingEvent(newEvent);
+      document.getElementById('enc-sport').value = '';
+      closeEncoderModal();
+    }
+
+    function simulateLiveUpdate() {
+      const randomTemplate = UPCOMING_SIMULATION_POOL[Math.floor(Math.random() * UPCOMING_SIMULATION_POOL.length)];
+      const shuffled = [...DELEGATIONS].sort(() => Math.random() - 0.5);
+
+      const newEvent = {
+        id: `LIVE-${Math.floor(100 + Math.random() * 899)}`,
+        sport: randomTemplate.sport,
+        division: randomTemplate.division,
+        gender: randomTemplate.gender,
+        status: 'FINAL',
+        gold: shuffled[0].id,
+        silver: shuffled[1].id,
+        bronze: shuffled[2].id,
+        updatedAt: 'Just now'
+      };
+
+      pushIncomingEvent(newEvent);
+    }
+
+    function pushIncomingEvent(newEvent) {
+      appState.directStandingsOverride = null; // Switch back to event-computed tally when new official event is posted
+      appState.events.unshift(newEvent);
+      appState.lastUpdated = new Date();
+      if (newEvent.gold) appState.recentlyUpdatedDelegations.add(newEvent.gold);
+      if (newEvent.silver) appState.recentlyUpdatedDelegations.add(newEvent.silver);
+      if (newEvent.bronze) appState.recentlyUpdatedDelegations.add(newEvent.bronze);
+      persistEventsCache();
+      renderAll();
+
+      setTimeout(() => {
+        appState.recentlyUpdatedDelegations.clear();
+      }, 2400);
+
+      const delMap = Object.fromEntries(DELEGATIONS.map(d => [d.id, d.name]));
+      showToast(
+        `${newEvent.status === 'FINAL' ? 'OFFICIAL FINAL RESULT' : 'PROVISIONAL UPDATE'}`,
+        `${newEvent.sport} (${newEvent.division} ${newEvent.gender}) — 🥇 ${delMap[newEvent.gold] || newEvent.gold}`
+      );
+    }
+
+    // =========================================================================
+    // CONFIGURATION MODAL & UTILITIES
+    // =========================================================================
+    function openConfigModal() {
+      const modal = document.getElementById('config-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfigModal() {
+      const modal = document.getElementById('config-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function onSyncModeChange() {
+      const mode = document.getElementById('cfg-mode').value;
+      const urlInput = document.getElementById('cfg-url');
+      if (mode === 'agnortedam_mirror' && !urlInput.value) {
+        urlInput.value = 'https://www.agnortedam2026.site/';
+      }
+    }
+
+    function importRawSourceData() {
+      const raw = document.getElementById('import-raw-box').value;
+      const ok = parseAndApplyExternalPayload(raw, true);
+      if (ok) {
+        document.getElementById('import-raw-box').value = '';
+        closeConfigModal();
+      } else {
+        showToast('PARSE ERROR', 'Could not recognize table rows, JSON, or CSV format. Check input.');
+      }
+    }
+
+    function saveBackendConfig() {
+      appState.config = {
+        ...appState.config,
+        mode: document.getElementById('cfg-mode').value,
+        url: document.getElementById('cfg-url').value.trim(),
+        corsProxy: document.getElementById('cfg-proxy').value.trim(),
+        anonKey: document.getElementById('cfg-key').value.trim(),
+        pollIntervalSec: Math.max(5, Number(document.getElementById('cfg-interval').value || 15))
+      };
+
+      try {
+        localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(appState.config));
+      } catch (e) {
+        console.warn('Unable to save config:', e);
+      }
+
+      closeConfigModal();
+      startSyncLoop();
+      showToast('SYNC CONFIG SAVED', `Connected to ${appState.config.mode.toUpperCase()}.`);
+    }
+
+    function resetOfficialBaseline() {
+      appState.directStandingsOverride = null;
+      appState.events = [...INITIAL_EVENTS];
+      appState.lastUpdated = new Date();
+      persistEventsCache();
+      renderAll();
+      closeConfigModal();
+      showToast('BASELINE RESTORED', 'Official ADELNAA 2026 Agusan del Norte baseline reloaded.');
+    }
+
+    function showToast(title, message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto broadcast-card border-l-4 border-l-amber-400 rounded-xl p-3.5 shadow-2xl text-xs transition-all duration-300';
+      toast.innerHTML = `
+        <div class="font-athletic text-sm font-bold uppercase tracking-wider text-amber-400">${escapeHtml(title)}</div>
+        <div class="text-slate-200 font-medium mt-0.5">${escapeHtml(message)}</div>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 4200);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Close modals when clicking backdrop
+    ['delegation-modal', 'encoder-modal', 'config-modal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) {
+          e.target.classList.add('hidden');
+          e.target.classList.remove('flex');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
